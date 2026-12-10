@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Wedding Admin — Guest List</title>
+<title>Wedding Admin</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@400;700&display=swap">
 <style>
 :root{--bg:#FFFBF5;--card:#fff;--gold:#C9A86A;--maroon:#6B1E2E;--blush:#F4DCD6;--text:#2B2B2B;--muted:#6d6460}
@@ -40,6 +40,28 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.08em}
 .maybe{background:#fff1c2;color:#7a5b00}
 .none{background:var(--blush);color:var(--muted)}
 .err{color:#c0392b;min-height:1.2em;font-size:.9rem;margin:.4rem 0}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid var(--gold);color:var(--text);border-radius:30px;padding:.55rem 1.2rem;cursor:pointer;font:700 .9rem Lato,sans-serif}
+.tab.on{background:var(--gold);color:#2b1015}
+.sec{margin-bottom:1.2rem}.sec h3{margin:0 0 .8rem;color:var(--maroon);font-size:1.1rem}
+.fg{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fg label,.item label{display:block;font-size:.78rem;color:var(--muted);letter-spacing:.05em}
+.fg input,.item input,.item textarea{width:100%;margin-top:.25rem}
+textarea{padding:.75rem .9rem;border:1px solid var(--gold);border-radius:10px;background:var(--bg);color:var(--text);font:1rem Lato,sans-serif}
+.item{border:1px dashed var(--gold);border-radius:12px;padding:.9rem;margin-bottom:.8rem;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));position:relative}
+.rm{position:absolute;top:.4rem;right:.5rem;background:none;border:0;color:#c0392b;font-size:1.1rem;cursor:pointer}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6rem;margin-top:.8rem}
+.thumb{position:relative}.thumb img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.thumb button{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:26px;height:26px;cursor:pointer}
+#heroPrev{max-width:260px;border-radius:10px;margin-top:.6rem;display:block}
+.savebar{position:sticky;bottom:0;background:var(--bg);padding:.8rem 0;display:flex;gap:1rem;align-items:center;border-top:1px solid var(--blush)}
+.ok{color:#1e6b34;font-weight:700}
+.del{background:none;border:0;color:#c0392b;cursor:pointer;font-size:1rem}
+.tg{display:flex;align-items:center;gap:.6rem;font-size:.95rem!important;color:var(--text)!important;cursor:pointer}
+.tg input{width:auto!important;margin:0!important;transform:scale(1.3)}
+.fg input[type=color]{height:44px;padding:.2rem}
+.media img{max-width:220px;border-radius:10px;display:block;margin-top:.5rem}.media audio{margin-top:.5rem;max-width:100%}
+.hint{font-size:.8rem;color:var(--muted);margin:.2rem 0 .8rem}
 </style>
 </head>
 <body>
@@ -60,139 +82,240 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.08em}
 <!-- ===== DASHBOARD ===== -->
 <div id="dash" class="wrap" hidden>
   <div class="top">
-    <h1>Guest List</h1>
-    <div class="actions">
-      <button class="btn ghost" id="refresh">Refresh</button>
-      <button class="btn ghost" id="csv">Export CSV</button>
-      <button class="btn" id="out">Sign out</button>
+    <h1>Wedding Admin</h1>
+    <div class="actions"><a class="btn ghost" href="index.html" target="_blank" style="text-decoration:none">View site ↗</a><button class="btn" id="out">Sign out</button></div>
+  </div>
+  <div class="tabs"><button class="tab on" data-t="pGuests">👥 Guests</button><button class="tab" data-t="pContent">✏️ Website Content</button></div>
+
+  <!-- GUESTS TAB -->
+  <div id="pGuests">
+    <div class="actions" style="margin-bottom:1rem"><button class="btn ghost" id="refresh">Refresh</button><button class="btn ghost" id="csv">Export CSV</button></div>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input id="q" placeholder="Search name, phone or message…">
+      <select id="f"><option value="">All</option><option value="attending">Attending</option><option value="not_attending">Declined</option><option value="maybe">Maybe</option><option value="none">No RSVP yet</option></select>
     </div>
+    <div class="card tbl">
+      <table><thead><tr><th>NAME</th><th>PHONE</th><th>RSVP</th><th>GUESTS</th><th>MESSAGE</th><th>OPENED</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      <p id="empty" style="text-align:center;color:var(--muted)" hidden>No guests yet.</p>
+    </div>
+    <div class="err" id="derr"></div>
   </div>
-  <div class="stats" id="stats"></div>
-  <div class="tools">
-    <input id="q" placeholder="Search name, phone or message…">
-    <select id="f">
-      <option value="">All</option>
-      <option value="attending">Attending</option>
-      <option value="not_attending">Declined</option>
-      <option value="maybe">Maybe</option>
-      <option value="none">No RSVP yet</option>
-    </select>
+
+  <!-- CONTENT TAB -->
+  <div id="pContent" hidden>
+    <p class="hint">Everything guests see is controlled here. Make changes, then click <b>Save changes</b>.</p>
+    <div id="form"></div>
+    <div class="card sec"><h3>Our Story items</h3><div id="storyList"></div><button class="btn ghost" id="addStory">+ Add story item</button></div>
+    <div class="card sec"><h3>Events</h3><div id="eventList"></div><button class="btn ghost" id="addEvent">+ Add event</button></div>
+    <div class="card sec"><h3>Gallery Photos</h3><input type="file" accept="image/*" multiple id="galFile"><div class="thumbs" id="thumbs"></div></div>
+    <div class="savebar"><button class="btn" id="saveBtn">Save changes</button><span id="saveMsg"></span></div>
   </div>
-  <div class="card tbl">
-    <table>
-      <thead><tr><th>NAME</th><th>PHONE</th><th>RSVP</th><th>GUESTS</th><th>MESSAGE</th><th>OPENED</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-    <p id="empty" style="text-align:center;color:var(--muted)" hidden>No guests yet.</p>
-  </div>
-  <div class="err" id="derr"></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 // ===== Paste the SAME values you used in index.html =====
-const SUPABASE_URL = "https://nkogffclshwklgkkwphk.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_lJC8u4Kcuzw1gKLsbd3wVQ_-7mpyQIv";
+const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR-ANON-KEY";
 
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = id => document.getElementById(id);
 const LABEL = {attending:"Attending", not_attending:"Declined", maybe:"Maybe", none:"No RSVP"};
 let guests = [];
+const DEF={
+ siteOpen:true,closedText:"This invitation is not available right now.",
+ groom:"Aarav",bride:"Sita",intro:"Together with their families",date:"2027-02-14T10:00",dateText:"14 · February · 2027",hashtag:"#AaravWedsSita",
+ gateEnabled:true,gateTitle:"You are cordially invited",gateText:"Please enter your name to open your invitation.",gateButton:"Open Invitation",askPhone:true,
+ greeting:"Dear {name}, we would be honoured by your presence.",
+ heroPhoto:"",rsvpButton:"RSVP",
+ showCountdown:true,countdownTitle:"Counting the Days",showStory:true,storyTitle:"Our Story",showEvents:true,eventsTitle:"Wedding Events",showGallery:true,galleryTitle:"Gallery",
+ showRsvp:true,rsvpOpen:true,rsvpTitle:"RSVP",rsvpClosedText:"RSVPs are now closed. Thank you!",maxGuests:5,rsvpThanks:"Thank you! 💛",
+ colorMain:"",colorAccent:"",colorBg:"",colorSoft:"",musicUrl:"",footerText:"Made with love",
+ story:[{title:"How We Met",when:"2019 · Kathmandu",text:"A shared umbrella in the monsoon rain."},{title:"The Proposal",when:"2025 · Pokhara",text:"A boat on Phewa Lake and a tearful yes."}],
+ events:[{icon:"🌿",name:"Mehendi & Haldi",date:"12 Feb 2027",time:"3:00 PM",venue:"Bride’s Residence, Lalitpur",dress:"Yellow & green",map:""},
+  {icon:"🪔",name:"Wedding Ceremony",date:"14 Feb 2027",time:"10:00 AM",venue:"Hotel Yak & Yeti, Kathmandu",dress:"Traditional",map:""},
+  {icon:"🥂",name:"Reception",date:"15 Feb 2027",time:"6:30 PM",venue:"Soaltee Hotel, Kathmandu",dress:"Formal",map:""}],
+ gallery:[]};
 
-// Show / hide password
-$("eye").onclick = () => {
-  const p = $("pw");
-  p.type = p.type === "password" ? "text" : "password";
-  $("eye").textContent = p.type === "password" ? "👁️" : "🙈";
-  p.focus();
-};
+let C = structuredClone(DEF);
 
-// Switch between login and dashboard
+// Every setting the guest website uses
+const FORM = [
+ ["Website Status",[["siteOpen","Website is open to guests","toggle"],["closedText","Message shown when website is closed"]]],
+ ["Couple & Date",[["groom","Groom name"],["bride","Bride name"],["intro","Intro line"],["date","Wedding date & time (countdown)","datetime"],["dateText","Date as shown on site"],["hashtag","Hashtag"]]],
+ ["Welcome Gate",[["gateEnabled","Ask guests for their name before opening","toggle"],["askPhone","Ask for phone number","toggle"],["gateTitle","Small title"],["gateText","Instruction text"],["gateButton","Button text"],["greeting","Greeting after entry — use {name} for guest name"]]],
+ ["Cover",[["heroPhoto","Cover photo","image"],["rsvpButton","Cover button text"]]],
+ ["Sections",[["showCountdown","Show countdown","toggle"],["countdownTitle","Countdown title"],["showStory","Show Our Story","toggle"],["storyTitle","Our Story title"],["showEvents","Show events","toggle"],["eventsTitle","Events title"],["showGallery","Show gallery","toggle"],["galleryTitle","Gallery title"]]],
+ ["RSVP",[["showRsvp","Show RSVP section","toggle"],["rsvpOpen","Accepting RSVPs","toggle"],["rsvpTitle","RSVP title"],["rsvpClosedText","Message when RSVP is closed"],["maxGuests","Max guests per RSVP","number"],["rsvpThanks","Thank-you text after RSVP"]]],
+ ["Theme Colors (leave empty for default)",[["colorMain","Main color","color"],["colorAccent","Gold / accent","color"],["colorBg","Background","color"],["colorSoft","Soft color (footer)","color"]]],
+ ["Music",[["musicUrl","Background music (mp3)","audio"]]],
+ ["Footer",[["footerText","Footer text"]]]
+];
+
+// ---------- Login ----------
+$("eye").onclick = () => { const p=$("pw"); p.type = p.type==="password"?"text":"password"; $("eye").textContent = p.type==="password"?"👁️":"🙈"; p.focus(); };
 async function show(){
   const {data:{session}} = await sb.auth.getSession();
-  $("login").hidden = !!session;
-  $("dash").hidden = !session;
-  if(session) load();
+  $("login").hidden = !!session; $("dash").hidden = !session;
+  if(session){ load(); loadContent(); }
 }
-
-// Sign in
 $("lb").onclick = async () => {
-  const email = $("em").value.trim(), password = $("pw").value;
-  $("lerr").textContent = "";
-  if(!email || !password){ $("lerr").textContent = "Please enter your email and password."; return; }
-  $("lb").disabled = true; $("lb").textContent = "Signing in…";
-  try{
-    const {error} = await sb.auth.signInWithPassword({email, password});
-    if(error) $("lerr").textContent = error.message;
-    else show();
-  }catch(e){
-    $("lerr").textContent = "Connection failed — check SUPABASE_URL and key.";
-  }
-  $("lb").disabled = false; $("lb").textContent = "Sign in";
+  const email=$("em").value.trim(), password=$("pw").value; $("lerr").textContent="";
+  if(!email||!password){ $("lerr").textContent="Please enter your email and password."; return; }
+  $("lb").disabled=true; $("lb").textContent="Signing in…";
+  try{ const {error}=await sb.auth.signInWithPassword({email,password}); if(error) $("lerr").textContent=error.message; else show(); }
+  catch(e){ $("lerr").textContent="Connection failed — check SUPABASE_URL and key."; }
+  $("lb").disabled=false; $("lb").textContent="Sign in";
 };
-$("pw").onkeydown = e => { if(e.key === "Enter") $("lb").click(); };
-$("em").onkeydown = e => { if(e.key === "Enter") $("pw").focus(); };
-
-// Sign out
+$("pw").onkeydown = e => { if(e.key==="Enter") $("lb").click(); };
 $("out").onclick = async () => { await sb.auth.signOut(); show(); };
-$("refresh").onclick = load;
-$("q").oninput = render;
-$("f").onchange = render;
 
-// Load guests
+// ---------- Tabs ----------
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x===t));
+  $("pGuests").hidden = t.dataset.t!=="pGuests"; $("pContent").hidden = t.dataset.t!=="pContent";
+});
+
+// ---------- Guests ----------
+$("refresh").onclick = load; $("q").oninput = render; $("f").onchange = render;
 async function load(){
-  $("derr").textContent = "";
-  const {data, error} = await sb.from("guests").select("*").order("created_at", {ascending:false});
-  if(error){ $("derr").textContent = "Couldn’t load guests: " + error.message; return; }
-  guests = data || [];
-  render();
+  $("derr").textContent="";
+  const {data,error} = await sb.from("guests").select("*").order("created_at",{ascending:false});
+  if(error){ $("derr").textContent="Couldn’t load guests: "+error.message; return; }
+  guests = data||[]; render();
 }
-
-// Draw stats and table
 function render(){
-  const att = guests.filter(g => g.rsvp_status === "attending");
-  const stats = [
-    ["TOTAL VISITORS", guests.length],
-    ["ATTENDING", att.length],
-    ["DECLINED", guests.filter(g => g.rsvp_status === "not_attending").length],
-    ["MAYBE", guests.filter(g => g.rsvp_status === "maybe").length],
-    ["EXPECTED HEADCOUNT", att.reduce((s,g) => s + (g.guest_count || 1), 0)]
-  ];
-  $("stats").replaceChildren(...stats.map(([l,v]) => {
-    const d = document.createElement("div"); d.className = "card";
-    const b = document.createElement("b"); b.textContent = v;
-    const s = document.createElement("span"); s.textContent = l;
-    d.append(b, s); return d;
-  }));
-
-  const q = $("q").value.toLowerCase(), f = $("f").value;
-  const list = guests.filter(g =>
-    (!f || (g.rsvp_status || "none") === f) &&
-    [g.full_name, g.phone, g.message].join(" ").toLowerCase().includes(q)
-  );
-  $("rows").replaceChildren(...list.map(g => {
-    const tr = document.createElement("tr"), k = g.rsvp_status || "none";
-    const cells = [g.full_name, g.phone || "—", null, g.rsvp_status ? g.guest_count : "—", g.message || "", new Date(g.created_at).toLocaleString()];
-    cells.forEach((c,i) => {
-      const td = document.createElement("td");
-      if(i === 2){ const t = document.createElement("span"); t.className = "tag " + k; t.textContent = LABEL[k]; td.append(t); }
-      else td.textContent = c;
+  const att = guests.filter(g=>g.rsvp_status==="attending");
+  const st = [["TOTAL VISITORS",guests.length],["ATTENDING",att.length],["DECLINED",guests.filter(g=>g.rsvp_status==="not_attending").length],["MAYBE",guests.filter(g=>g.rsvp_status==="maybe").length],["EXPECTED HEADCOUNT",att.reduce((s,g)=>s+(g.guest_count||1),0)]];
+  $("stats").replaceChildren(...st.map(([l,v])=>{const d=document.createElement("div");d.className="card";const b=document.createElement("b");b.textContent=v;const s=document.createElement("span");s.textContent=l;d.append(b,s);return d;}));
+  const q=$("q").value.toLowerCase(), f=$("f").value;
+  const list = guests.filter(g=>(!f||(g.rsvp_status||"none")===f)&&[g.full_name,g.phone,g.message].join(" ").toLowerCase().includes(q));
+  $("rows").replaceChildren(...list.map(g=>{
+    const tr=document.createElement("tr"), k=g.rsvp_status||"none";
+    [g.full_name,g.phone||"—",null,g.rsvp_status?g.guest_count:"—",g.message||"",new Date(g.created_at).toLocaleString()].forEach((c,i)=>{
+      const td=document.createElement("td");
+      if(i===2){const t=document.createElement("span");t.className="tag "+k;t.textContent=LABEL[k];td.append(t);} else td.textContent=c;
       tr.append(td);
     });
-    return tr;
+    const td=document.createElement("td"), b=document.createElement("button"); b.className="del"; b.textContent="🗑"; b.title="Delete guest";
+    b.onclick=async()=>{ if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Sure?";return;}
+      const {error}=await sb.from("guests").delete().eq("id",g.id); if(error) $("derr").textContent=error.message; else load(); };
+    td.append(b); tr.append(td); return tr;
   }));
-  $("empty").hidden = list.length > 0;
+  $("empty").hidden = list.length>0;
+}
+$("csv").onclick = () => {
+  const cols=["full_name","phone","rsvp_status","guest_count","message","created_at"];
+  const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const csv=[cols.join(","),...guests.map(g=>cols.map(c=>esc(g[c])).join(","))].join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"})); a.download="guests.csv"; a.click();
+};
+
+// ---------- Website content ----------
+const STORY_F = [["title","Title"],["when","When / where"],["text","Text","textarea"]];
+const EVENT_F = [["icon","Icon (emoji)"],["name","Event name"],["date","Date"],["time","Time"],["venue","Venue"],["dress","Dress code"],["map","Google Maps link (optional)"]];
+const msg = (t,ok) => { $("saveMsg").className = ok?"ok":""; $("saveMsg").textContent = t; };
+
+async function loadContent(){
+  const {data,error} = await sb.from("site_content").select("data").eq("id",1).maybeSingle();
+  if(error) msg("Couldn’t load content: "+error.message);
+  C = {...structuredClone(DEF), ...(data&&data.data||{})};
+  buildForm();
+  drawList("storyList", C.story, STORY_F); drawList("eventList", C.events, EVENT_F); drawThumbs();
 }
 
-// Export CSV
-$("csv").onclick = () => {
-  const cols = ["full_name","phone","rsvp_status","guest_count","message","created_at"];
-  const esc = v => '"' + String(v ?? "").replace(/"/g,'""') + '"';
-  const csv = [cols.join(","), ...guests.map(g => cols.map(c => esc(g[c])).join(","))].join("\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], {type:"text/csv"}));
-  a.download = "guests.csv";
-  a.click();
+function buildForm(){
+  $("form").replaceChildren(...FORM.map(([title,fields])=>{
+    const card=document.createElement("div"); card.className="card sec";
+    const h=document.createElement("h3"); h.textContent=title; card.append(h);
+    const grid=document.createElement("div"); grid.className="fg";
+    fields.forEach(([k,label,type])=>grid.append(field(k,label,type||"text")));
+    card.append(grid); return card;
+  }));
+}
+function field(k,label,type){
+  const lab=document.createElement("label");
+  if(type==="toggle"){
+    lab.className="tg"; const c=document.createElement("input"); c.type="checkbox"; c.checked=!!C[k];
+    c.onchange=()=>C[k]=c.checked; lab.append(c, label); return lab;
+  }
+  lab.append(label);
+  if(type==="image"||type==="audio"){
+    const box=document.createElement("div"); box.className="media";
+    const inp=document.createElement("input"); inp.type="file"; inp.accept=type+"/*";
+    const prev=document.createElement(type==="image"?"img":"audio"); if(type==="audio") prev.controls=true;
+    const rm=document.createElement("button"); rm.type="button"; rm.className="del"; rm.textContent="Remove";
+    const draw=()=>{ prev.hidden=!C[k]; rm.hidden=!C[k]; if(C[k]) prev.src=C[k]; else prev.removeAttribute("src"); };
+    inp.onchange=async()=>{ const f=inp.files[0]; if(!f) return; msg("Uploading…");
+      try{ C[k]=await upload(f); draw(); msg("Uploaded — click Save changes."); }catch(e){ msg("Upload failed: "+e.message); }
+      inp.value=""; };
+    rm.onclick=()=>{ C[k]=""; draw(); };
+    draw(); box.append(inp,prev,rm); lab.append(box); return lab;
+  }
+  const inp=document.createElement("input");
+  inp.type = type==="datetime"?"datetime-local":type;
+  inp.value = C[k]??"";
+  if(type==="color"&&!C[k]) inp.value="#6b1e2e";
+  if(type==="number"){ inp.min=1; inp.max=20; }
+  inp.oninput=()=>C[k]= type==="number" ? +inp.value : inp.value;
+  lab.append(inp);
+  if(type==="color"){
+    const r=document.createElement("button"); r.type="button"; r.className="del"; r.textContent=C[k]?"Reset to default":"Using default";
+    inp.oninput=()=>{ C[k]=inp.value; r.textContent="Reset to default"; };
+    r.onclick=()=>{ C[k]=""; r.textContent="Using default"; };
+    lab.append(r);
+  }
+  return lab;
+}
+
+function drawList(boxId, arr, fields){
+  $(boxId).replaceChildren(...arr.map((obj,idx)=>{
+    const d=document.createElement("div"); d.className="item";
+    fields.forEach(([k,l,t])=>{
+      const lab=document.createElement("label"); lab.textContent=l;
+      const inp=document.createElement(t==="textarea"?"textarea":"input"); if(t==="textarea") inp.rows=2;
+      inp.value=obj[k]||""; inp.oninput=()=>obj[k]=inp.value; lab.append(inp); d.append(lab);
+    });
+    const rm=document.createElement("button"); rm.className="rm"; rm.textContent="✕"; rm.title="Remove";
+    rm.onclick=()=>{ arr.splice(idx,1); drawList(boxId,arr,fields); };
+    d.append(rm); return d;
+  }));
+}
+$("addStory").onclick = () => { C.story.push({title:"",when:"",text:""}); drawList("storyList",C.story,STORY_F); };
+$("addEvent").onclick = () => { C.events.push({icon:"💐",name:"",date:"",time:"",venue:"",dress:"",map:""}); drawList("eventList",C.events,EVENT_F); };
+
+async function upload(file){
+  const path = Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9.]/g,"_");
+  const {error} = await sb.storage.from("photos").upload(path, file, {upsert:false});
+  if(error) throw error;
+  return sb.storage.from("photos").getPublicUrl(path).data.publicUrl;
+}
+function drawThumbs(){
+  $("thumbs").replaceChildren(...C.gallery.map((u,i)=>{
+    const d=document.createElement("div"); d.className="thumb";
+    const im=document.createElement("img"); im.src=u; im.alt="Gallery photo "+(i+1);
+    const b=document.createElement("button"); b.textContent="✕"; b.title="Remove"; b.onclick=()=>{ C.gallery.splice(i,1); drawThumbs(); };
+    d.append(im,b); return d;
+  }));
+}
+$("galFile").onchange = async e => {
+  const files=[...e.target.files];
+  for(let i=0;i<files.length;i++){
+    msg(`Uploading ${i+1} of ${files.length}…`);
+    try{ C.gallery.push(await upload(files[i])); drawThumbs(); }
+    catch(err){ msg("Upload failed: "+err.message); e.target.value=""; return; }
+  }
+  msg("Uploaded — click Save changes."); e.target.value="";
+};
+
+$("saveBtn").onclick = async () => {
+  $("saveBtn").disabled=true; msg("Saving…");
+  const {data,error} = await sb.from("site_content").update({data:C, updated_at:new Date().toISOString()}).eq("id",1).select();
+  if(error) msg("Save failed: "+error.message);
+  else if(!data||!data.length) msg("Not saved — your email isn’t in is_admin() in the SQL.");
+  else msg("✓ Saved! Refresh the website to see changes.", true);
+  $("saveBtn").disabled=false;
 };
 
 show();
