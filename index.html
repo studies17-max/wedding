@@ -111,8 +111,8 @@ footer{text-align:center;padding:3rem 1rem;background:var(--blush)}
 const $=id=>document.getElementById(id);
 const WED=new Date("2027-02-14T10:00:00+05:45");
 // ==== Supabase config: replace with your project values ====
-const SUPABASE_URL="https://YOUR-PROJECT.supabase.co";
-const SUPABASE_ANON_KEY="YOUR-ANON-KEY";
+const SUPABASE_URL="https://nkogffclshwklgkkwphk.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_lJC8u4Kcuzw1gKLsbd3wVQ_-7mpyQIv";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 function local(){try{return JSON.parse(localStorage.getItem("guest")||"null")}catch(e){return null}}
 function enter(name){$("greet").textContent="Dear "+name+", we would be honoured by your presence.";$("gate").classList.add("open");setTimeout(()=>$("gate").remove(),900);petals(40)}
