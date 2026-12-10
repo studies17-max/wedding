@@ -33,6 +33,7 @@ th,td{text-align:left;padding:.7rem;border-bottom:1px solid var(--blush);vertica
   <h1>Admin</h1><p style="color:var(--muted)">Sign in to view your guest list</p>
   <input id="em" type="email" placeholder="Email" autocomplete="email">
   <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+  <label style="display:block;text-align:left;font-size:.85rem;margin:.3rem 0 .6rem"><input type="checkbox" onclick="pw.type=this.checked?'text':'password'" style="width:auto"> Show password</label>
   <div class="err" id="lerr"></div>
   <button class="btn" id="lb" style="width:100%">Sign in</button>
 </div>
