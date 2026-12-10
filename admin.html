@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wedding Admin — Guest List</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@400;700&display=swap">
+<style>
+:root{--bg:#FFFBF5;--card:#fff;--gold:#C9A86A;--maroon:#6B1E2E;--blush:#F4DCD6;--text:#2B2B2B;--muted:#6d6460}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1416;--card:#271c1f;--gold:#d9bc85;--maroon:#e7a3b0;--blush:#3a2629;--text:#f3ece6;--muted:#bfb2ab}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Lato,system-ui,sans-serif}
+h1{font:400 2.6rem "Great Vibes",cursive;color:var(--maroon);margin:0}
+.wrap{max-width:1100px;margin:auto;padding:1.5rem 1rem}
+.card{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:1.2rem}
+.btn{background:var(--maroon);color:var(--bg);border:0;border-radius:30px;padding:.6rem 1.3rem;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--maroon);border:1px solid var(--maroon)}
+input,select{padding:.7rem .9rem;border:1px solid var(--gold);border-radius:10px;background:var(--bg);color:var(--text);font:1rem Lato,sans-serif}
+#login{max-width:360px;margin:12vh auto;text-align:center}#login input{width:100%;margin:.4rem 0}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;margin-bottom:1.2rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin-bottom:1.2rem}
+.stats b{display:block;font-size:2rem;color:var(--maroon)}.stats span{font-size:.8rem;color:var(--muted);letter-spacing:.08em}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}.tools input{flex:1;min-width:180px}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:.7rem;border-bottom:1px solid var(--blush);vertical-align:top}th{color:var(--muted);font-size:.78rem;letter-spacing:.08em}
+.tag{padding:.15rem .6rem;border-radius:20px;font-size:.78rem;font-weight:700}
+.attending{background:#d9f2df;color:#1e6b34}.not_attending{background:#f8d7da;color:#842029}.maybe{background:#fff1c2;color:#7a5b00}.none{background:var(--blush);color:var(--muted)}
+.err{color:#c0392b;min-height:1.2em;font-size:.9rem}
+</style>
+</head>
+<body>
+<div id="login" class="card">
+  <h1>Admin</h1><p style="color:var(--muted)">Sign in to view your guest list</p>
+  <input id="em" type="email" placeholder="Email" autocomplete="email">
+  <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+  <div class="err" id="lerr"></div>
+  <button class="btn" id="lb" style="width:100%">Sign in</button>
+</div>
+
+<div id="dash" class="wrap" hidden>
+  <div class="top"><h1>Guest List</h1>
+    <div style="display:flex;gap:.5rem"><button class="btn ghost" id="refresh">Refresh</button><button class="btn ghost" id="csv">Export CSV</button><button class="btn" id="out">Sign out</button></div></div>
+  <div class="stats" id="stats"></div>
+  <div class="tools"><input id="q" placeholder="Search name, phone or message…">
+    <select id="f"><option value="">All</option><option value="attending">Attending</option><option value="not_attending">Declined</option><option value="maybe">Maybe</option><option value="none">No RSVP yet</option></select></div>
+  <div class="card tbl"><table><thead><tr><th>NAME</th><th>PHONE</th><th>RSVP</th><th>GUESTS</th><th>MESSAGE</th><th>OPENED</th></tr></thead><tbody id="rows"></tbody></table>
+  <p id="empty" style="text-align:center;color:var(--muted)" hidden>No guests yet.</p></div>
+  <div class="err" id="derr"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ==== Same values as index.html ====
+const SUPABASE_URL="https://YOUR-PROJECT.supabase.co";
+const SUPABASE_ANON_KEY="YOUR-ANON-KEY";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id);
+const LABEL={attending:"Attending",not_attending:"Declined",maybe:"Maybe",none:"No RSVP"};
+let guests=[];
+
+async function show(){
+  const {data:{session}}=await sb.auth.getSession();
+  $("login").hidden=!!session;$("dash").hidden=!session;
+  if(session)load();
+}
+$("lb").onclick=async()=>{
+  $("lerr").textContent="";
+  const {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+  if(error)$("lerr").textContent=error.message;else show();
+};
+$("pw").onkeydown=e=>e.key==="Enter"&&$("lb").click();
+$("out").onclick=async()=>{await sb.auth.signOut();show()};
+$("refresh").onclick=load;
+$("q").oninput=render;$("f").onchange=render;
+
+async function load(){
+  $("derr").textContent="";
+  const {data,error}=await sb.from("guests").select("*").order("created_at",{ascending:false});
+  if(error){$("derr").textContent="Couldn’t load guests: "+error.message;return}
+  guests=data;render();
+}
+function render(){
+  const a=guests.filter(g=>g.rsvp_status==="attending");
+  const st=[["TOTAL VISITORS",guests.length],["ATTENDING",a.length],["DECLINED",guests.filter(g=>g.rsvp_status==="not_attending").length],["MAYBE",guests.filter(g=>g.rsvp_status==="maybe").length],["EXPECTED HEADCOUNT",a.reduce((s,g)=>s+(g.guest_count||1),0)]];
+  $("stats").replaceChildren(...st.map(([l,v])=>{const d=document.createElement("div");d.className="card";const b=document.createElement("b");b.textContent=v;const s=document.createElement("span");s.textContent=l;d.append(b,s);return d}));
+  const q=$("q").value.toLowerCase(),f=$("f").value;
+  const list=guests.filter(g=>(!f||(g.rsvp_status||"none")===f)&&[g.full_name,g.phone,g.message].join(" ").toLowerCase().includes(q));
+  $("rows").replaceChildren(...list.map(g=>{
+    const tr=document.createElement("tr"),k=g.rsvp_status||"none";
+    const cells=[g.full_name,g.phone||"—",null,g.rsvp_status?g.guest_count:"—",g.message||"",new Date(g.created_at).toLocaleString()];
+    cells.forEach((c,i)=>{const td=document.createElement("td");
+      if(i===2){const t=document.createElement("span");t.className="tag "+k;t.textContent=LABEL[k];td.append(t)}else td.textContent=c;tr.append(td)});
+    return tr}));
+  $("empty").hidden=list.length>0;
+}
+$("csv").onclick=()=>{
+  const cols=["full_name","phone","rsvp_status","guest_count","message","created_at"];
+  const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const csv=[cols.join(","),...guests.map(g=>cols.map(c=>esc(g[c])).join(","))].join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download="guests.csv";a.click();
+};
+show();
+</script>
+</body>
+</html>

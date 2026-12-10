@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aarav & Sita — Wedding Invitation</title>
+<meta name="description" content="Wedding invitation of Aarav & Sita">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&family=Lato:wght@400;700&display=swap">
+<style>
+:root{--bg:#FFFBF5;--card:#fff;--gold:#C9A86A;--maroon:#6B1E2E;--blush:#F4DCD6;--text:#2B2B2B;--muted:#6d6460;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1416;--card:#271c1f;--gold:#d9bc85;--maroon:#e7a3b0;--blush:#3a2629;--text:#f3ece6;--muted:#bfb2ab;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1416;--card:#271c1f;--gold:#d9bc85;--maroon:#e7a3b0;--blush:#3a2629;--text:#f3ece6;--muted:#bfb2ab;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Lato,system-ui,sans-serif;line-height:1.6}
+.script{font-family:"Great Vibes",cursive;color:var(--maroon);font-weight:400}
+h2{font-family:"Great Vibes",cursive;color:var(--maroon);font-size:clamp(2.4rem,7vw,3.4rem);margin:0 0 .3em;text-align:center;font-weight:400}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+section{padding:4.5rem 1.2rem;max-width:960px;margin:auto}
+.div{width:120px;height:1px;background:var(--gold);margin:0 auto 2rem;position:relative}.div::after{content:"❦";position:absolute;left:50%;top:-.75em;transform:translateX(-50%);background:var(--bg);padding:0 .5em;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:1.6rem;box-shadow:0 8px 30px rgba(107,30,46,.08)}
+.btn{background:var(--maroon);color:var(--bg);border:0;border-radius:40px;padding:.85rem 2rem;font:700 .95rem Lato,sans-serif;letter-spacing:.08em;cursor:pointer}
+.btn:disabled{opacity:.6}
+input,select,textarea{width:100%;padding:.8rem 1rem;border:1px solid var(--gold);border-radius:10px;background:var(--bg);color:var(--text);font:1rem Lato,sans-serif;margin:.35rem 0 1rem}
+label{font-size:.85rem;letter-spacing:.06em;color:var(--muted)}
+/* gate */
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:1.2rem;background:radial-gradient(circle at 50% 30%,var(--blush),var(--bg) 70%);transition:opacity .8s,transform .8s}
+#gate.open{opacity:0;transform:scale(1.08);pointer-events:none}
+.mono{width:96px;height:96px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 1rem;font:2.6rem "Great Vibes",cursive;color:var(--gold)}
+.err{color:#c0392b;font-size:.85rem;min-height:1.2em;margin:-.6rem 0 .6rem}
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:2rem 1rem;background:linear-gradient(rgba(40,15,20,.55),rgba(40,15,20,.55)),linear-gradient(135deg,#b07a6a,#6B1E2E 55%,#2b1015);color:#fff}
+.hero h1{font:400 clamp(3.4rem,13vw,6.5rem)/1 "Great Vibes",cursive;margin:.2em 0;color:#fff}
+.hero .serif{font-size:1.3rem;letter-spacing:.3em;text-transform:uppercase;color:#f3dfb0}
+#greet{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-style:italic}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;max-width:520px;margin:auto}
+.cd div{text-align:center;padding:1rem .3rem}.cd b{display:block;font:600 2.2rem "Cormorant Garamond",serif;color:var(--maroon)}.cd span{font-size:.75rem;letter-spacing:.12em;color:var(--muted)}
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tl{border-left:2px solid var(--gold);margin-left:.6rem;padding-left:1.5rem}.tl div{margin-bottom:1.8rem;position:relative}.tl div::before{content:"";position:absolute;left:-2.05rem;top:.35rem;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.tl b{color:var(--maroon)}.tl small{color:var(--muted);display:block}
+.ev{text-align:center}.ev .ic{font-size:2rem}.ev h3{font:600 1.5rem "Cormorant Garamond",serif;margin:.3rem 0;color:var(--maroon)}
+.ev a{color:var(--maroon);font-weight:700;font-size:.9rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
+.ph{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:.8rem;text-align:center;padding:.5rem;background:linear-gradient(135deg,var(--gold),var(--maroon))}
+.ph:nth-child(3n){background:linear-gradient(135deg,#d8a7a0,#8a3a4a)}.ph:nth-child(4n){aspect-ratio:3/4}
+footer{text-align:center;padding:3rem 1rem;background:var(--blush)}
+.petal{position:fixed;top:-20px;width:12px;height:12px;background:#f2b8c0;border-radius:12px 0;opacity:.8;pointer-events:none;z-index:15;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(60px,105vh) rotate(540deg)}}
+.reveal{opacity:0;transform:translateY(24px);transition:1s}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.petal{display:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="gate"><div class="card" style="max-width:400px;width:100%;text-align:center">
+  <div class="mono">A&S</div>
+  <p class="serif" style="letter-spacing:.2em;text-transform:uppercase;margin:0">You are cordially invited</p>
+  <h2 style="font-size:2.4rem">Aarav & Sita</h2>
+  <p style="color:var(--muted)">Please enter your name to open your invitation.</p>
+  <div style="text-align:left">
+    <label for="nm">Full name *</label><input id="nm" autocomplete="name">
+    <label for="phn">Phone (optional)</label><input id="phn" type="tel" autocomplete="tel">
+    <div class="err" id="gerr"></div>
+  </div>
+  <button class="btn" id="openBtn">Open Invitation</button>
+</div></div>
+
+<main id="site">
+<header class="hero"><div>
+  <p class="serif">Together with their families</p>
+  <h1>Aarav & Sita</h1>
+  <p class="serif">14 · February · 2027</p>
+  <p id="greet"></p>
+  <a class="btn" href="#rsvp" style="text-decoration:none;display:inline-block;margin-top:1rem;background:var(--gold);color:#2b1015">RSVP</a>
+</div></header>
+
+<section class="reveal"><h2>Counting the Days</h2><div class="div"></div>
+<div class="cd" id="cd"></div></section>
+
+<section class="reveal"><h2>Our Story</h2><div class="div"></div>
+<div class="tl serif" style="font-size:1.15rem">
+  <div><b>How We Met</b><small>2019 · Kathmandu</small>A shared umbrella in the monsoon rain at Thamel.</div>
+  <div><b>First Date</b><small>2020</small>Momos, milk tea and a sunset over Swayambhu.</div>
+  <div><b>The Proposal</b><small>2025 · Pokhara</small>A boat on Phewa Lake, a ring, and a tearful yes.</div>
+  <div><b>Forever</b><small>2027</small>And now, we begin our next chapter with you.</div>
+</div></section>
+
+<section class="reveal"><h2>Wedding Events</h2><div class="div"></div>
+<div class="grid">
+  <div class="card ev"><div class="ic">🌿</div><h3>Mehendi & Haldi</h3><p>12 Feb 2027 · 3:00 PM<br>Bride’s Residence, Lalitpur<br><small>Dress: yellow & green</small></p><a href="https://maps.google.com/?q=Lalitpur" target="_blank" rel="noopener">Get Directions →</a></div>
+  <div class="card ev"><div class="ic">🪔</div><h3>Wedding Ceremony</h3><p>14 Feb 2027 · 10:00 AM<br>Hotel Yak & Yeti, Kathmandu<br><small>Dress: traditional</small></p><a href="https://maps.google.com/?q=Hotel+Yak+and+Yeti+Kathmandu" target="_blank" rel="noopener">Get Directions →</a></div>
+  <div class="card ev"><div class="ic">🥂</div><h3>Reception</h3><p>15 Feb 2027 · 6:30 PM<br>Soaltee Hotel, Kathmandu<br><small>Dress: formal</small></p><a href="https://maps.google.com/?q=Soaltee+Hotel+Kathmandu" target="_blank" rel="noopener">Get Directions →</a></div>
+</div></section>
+
+<section class="reveal"><h2>Gallery</h2><div class="div"></div>
+<div class="gal"><div class="ph">Your photo 1</div><div class="ph">Your photo 2</div><div class="ph">Your photo 3</div><div class="ph">Your photo 4</div><div class="ph">Your photo 5</div><div class="ph">Your photo 6</div></div></section>
+
+<section class="reveal" id="rsvp"><h2>RSVP</h2><div class="div"></div>
+<div class="card" style="max-width:480px;margin:auto">
+  <label for="att">Will you attend?</label>
+  <select id="att"><option value="attending">Joyfully accept</option><option value="not_attending">Regretfully decline</option><option value="maybe">Maybe</option></select>
+  <label for="cnt">Number of guests</label><select id="cnt"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+  <label for="msg">Blessings for the couple</label><textarea id="msg" rows="3"></textarea>
+  <div class="err" id="rerr"></div>
+  <button class="btn" id="rsvpBtn" style="width:100%">Send RSVP</button>
+</div></section>
+</main>
+
+<footer><div class="script" style="font-size:2.6rem">Aarav & Sita</div><p class="serif">#AaravWedsSita · Made with love</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const WED=new Date("2027-02-14T10:00:00+05:45");
+// ==== Supabase config: replace with your project values ====
+const SUPABASE_URL="https://YOUR-PROJECT.supabase.co";
+const SUPABASE_ANON_KEY="YOUR-ANON-KEY";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+function local(){try{return JSON.parse(localStorage.getItem("guest")||"null")}catch(e){return null}}
+function enter(name){$("greet").textContent="Dear "+name+", we would be honoured by your presence.";$("gate").classList.add("open");setTimeout(()=>$("gate").remove(),900);petals(40)}
+const g=local();if(g&&g.name)enter(g.name);
+$("openBtn").onclick=async()=>{
+  const full_name=$("nm").value.trim(),phone=$("phn").value.trim()||null;
+  if(full_name.length<2){$("gerr").textContent="Please enter your full name.";return}
+  $("openBtn").disabled=true;$("gerr").textContent="";
+  const id=crypto.randomUUID();
+  const {error}=await sb.from("guests").insert({id,full_name,phone,user_agent:navigator.userAgent});
+  if(error){$("openBtn").disabled=false;$("gerr").textContent="Couldn’t save your name — please try again.";console.error(error);return}
+  try{localStorage.setItem("guest",JSON.stringify({id,name:full_name}))}catch(e){}
+  enter(full_name);
+};
+$("rsvpBtn").onclick=async()=>{
+  const b=$("rsvpBtn"),me=local();b.disabled=true;$("rerr").textContent="";
+  if(!me||!me.id){$("rerr").textContent="Please reload and enter your name first.";b.disabled=false;return}
+  const {error}=await sb.from("guests").update({rsvp_status:$("att").value,guest_count:+$("cnt").value,message:$("msg").value.trim()}).eq("id",me.id);
+  if(error){b.disabled=false;$("rerr").textContent="Couldn’t send right now — please try again.";console.error(error)}
+  else{b.textContent="Thank you! 💛";petals(80)}
+};
+function tick(){let s=Math.max(0,(WED-new Date())/1000|0);const p=[[s/86400|0,"DAYS"],[s%86400/3600|0,"HOURS"],[s%3600/60|0,"MINUTES"],[s%60,"SECONDS"]];
+$("cd").innerHTML=p.map(([v,l])=>`<div class="card"><b>${v}</b><span>${l}</span></div>`).join("")}
+tick();setInterval(tick,1000);
+function petals(n){for(let i=0;i<n;i++)setTimeout(()=>{const p=document.createElement("div");p.className="petal";p.style.left=Math.random()*100+"vw";p.style.animationDuration=4+Math.random()*4+"s";document.body.appendChild(p);setTimeout(()=>p.remove(),9000)},i*120)}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
