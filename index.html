@@ -2,144 +2,275 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aarav & Sita — Wedding Invitation</title>
-<meta name="description" content="Wedding invitation of Aarav & Sita">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&family=Lato:wght@400;700&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wedding Admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@400;700&display=swap">
 <style>
-:root{--bg:#FFFBF5;--card:#fff;--gold:#C9A86A;--maroon:#6B1E2E;--blush:#F4DCD6;--text:#2B2B2B;--muted:#6d6460;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1416;--card:#271c1f;--gold:#d9bc85;--maroon:#e7a3b0;--blush:#3a2629;--text:#f3ece6;--muted:#bfb2ab;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1c1416;--card:#271c1f;--gold:#d9bc85;--maroon:#e7a3b0;--blush:#3a2629;--text:#f3ece6;--muted:#bfb2ab;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Lato,system-ui,sans-serif;line-height:1.6}
-.script{font-family:"Great Vibes",cursive;color:var(--maroon);font-weight:400}
-h2{font-family:"Great Vibes",cursive;color:var(--maroon);font-size:clamp(2.4rem,7vw,3.4rem);margin:0 0 .3em;text-align:center;font-weight:400}
-.serif{font-family:"Cormorant Garamond",Georgia,serif}
-section{padding:4.5rem 1.2rem;max-width:960px;margin:auto}
-.div{width:120px;height:1px;background:var(--gold);margin:0 auto 2rem;position:relative}.div::after{content:"❦";position:absolute;left:50%;top:-.75em;transform:translateX(-50%);background:var(--bg);padding:0 .5em;color:var(--gold)}
-.card{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:1.6rem;box-shadow:0 8px 30px rgba(107,30,46,.08)}
-.btn{background:var(--maroon);color:var(--bg);border:0;border-radius:40px;padding:.85rem 2rem;font:700 .95rem Lato,sans-serif;letter-spacing:.08em;cursor:pointer}
-.btn:disabled{opacity:.6}
-input,select,textarea{width:100%;padding:.8rem 1rem;border:1px solid var(--gold);border-radius:10px;background:var(--bg);color:var(--text);font:1rem Lato,sans-serif;margin:.35rem 0 1rem}
-label{font-size:.85rem;letter-spacing:.06em;color:var(--muted)}
-/* gate */
-#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:1.2rem;background:radial-gradient(circle at 50% 30%,var(--blush),var(--bg) 70%);transition:opacity .8s,transform .8s}
-#gate.open{opacity:0;transform:scale(1.08);pointer-events:none}
-.mono{width:96px;height:96px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 1rem;font:2.6rem "Great Vibes",cursive;color:var(--gold)}
-.err{color:#c0392b;font-size:.85rem;min-height:1.2em;margin:-.6rem 0 .6rem}
-/* hero */
-.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:2rem 1rem;background:linear-gradient(rgba(40,15,20,.55),rgba(40,15,20,.55)),linear-gradient(135deg,#b07a6a,#6B1E2E 55%,#2b1015);color:#fff}
-.hero h1{font:400 clamp(3.4rem,13vw,6.5rem)/1 "Great Vibes",cursive;margin:.2em 0;color:#fff}
-.hero .serif{font-size:1.3rem;letter-spacing:.3em;text-transform:uppercase;color:#f3dfb0}
-#greet{font-family:"Cormorant Garamond",serif;font-size:1.35rem;font-style:italic}
-.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;max-width:520px;margin:auto}
-.cd div{text-align:center;padding:1rem .3rem}.cd b{display:block;font:600 2.2rem "Cormorant Garamond",serif;color:var(--maroon)}.cd span{font-size:.75rem;letter-spacing:.12em;color:var(--muted)}
-.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.tl{border-left:2px solid var(--gold);margin-left:.6rem;padding-left:1.5rem}.tl div{margin-bottom:1.8rem;position:relative}.tl div::before{content:"";position:absolute;left:-2.05rem;top:.35rem;width:14px;height:14px;border-radius:50%;background:var(--gold)}
-.tl b{color:var(--maroon)}.tl small{color:var(--muted);display:block}
-.ev{text-align:center}.ev .ic{font-size:2rem}.ev h3{font:600 1.5rem "Cormorant Garamond",serif;margin:.3rem 0;color:var(--maroon)}
-.ev a{color:var(--maroon);font-weight:700;font-size:.9rem}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
-.ph{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:.8rem;text-align:center;padding:.5rem;background:linear-gradient(135deg,var(--gold),var(--maroon))}
-.ph:nth-child(3n){background:linear-gradient(135deg,#d8a7a0,#8a3a4a)}.ph:nth-child(4n){aspect-ratio:3/4}
-footer{text-align:center;padding:3rem 1rem;background:var(--blush)}
-.petal{position:fixed;top:-20px;width:12px;height:12px;background:#f2b8c0;border-radius:12px 0;opacity:.8;pointer-events:none;z-index:15;animation:fall linear forwards}
-@keyframes fall{to{transform:translate(60px,105vh) rotate(540deg)}}
-.reveal{opacity:0;transform:translateY(24px);transition:1s}.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.petal{display:none}.reveal{opacity:1;transform:none}}
+:root{--bg:#FFFBF5;--card:#fff;--gold:#C9A86A;--maroon:#6B1E2E;--blush:#F4DCD6;--text:#2B2B2B;--muted:#6d6460}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1416;--card:#271c1f;--gold:#d9bc85;--maroon:#e7a3b0;--blush:#3a2629;--text:#f3ece6;--muted:#bfb2ab}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Lato,system-ui,sans-serif}
+h1{font:400 2.6rem "Great Vibes",cursive;color:var(--maroon);margin:0}
+.wrap{max-width:1100px;margin:auto;padding:1.5rem 1rem}
+.card{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:1.2rem}
+.btn{background:var(--maroon);color:var(--bg);border:0;border-radius:30px;padding:.65rem 1.3rem;font-weight:700;cursor:pointer;font-family:Lato,sans-serif}
+.btn.ghost{background:transparent;color:var(--maroon);border:1px solid var(--maroon)}
+.btn:disabled{opacity:.6;cursor:default}
+input,select{padding:.75rem .9rem;border:1px solid var(--gold);border-radius:10px;background:var(--bg);color:var(--text);font:1rem Lato,sans-serif}
+#login{max-width:380px;margin:12vh auto;text-align:center}
+#login input{width:100%;margin:.4rem 0}
+.pwbox{position:relative}
+.pwbox input{padding-right:3rem}
+#eye{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);background:none;border:0;font-size:1.25rem;cursor:pointer;padding:.3rem}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;margin-bottom:1.2rem}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1.2rem}
+.stats b{display:block;font-size:2rem;color:var(--maroon)}
+.stats span{font-size:.78rem;color:var(--muted);letter-spacing:.08em}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.tools input{flex:1;min-width:180px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:.7rem;border-bottom:1px solid var(--blush);vertical-align:top}
+th{color:var(--muted);font-size:.78rem;letter-spacing:.08em}
+.tag{padding:.15rem .6rem;border-radius:20px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.attending{background:#d9f2df;color:#1e6b34}
+.not_attending{background:#f8d7da;color:#842029}
+.maybe{background:#fff1c2;color:#7a5b00}
+.none{background:var(--blush);color:var(--muted)}
+.err{color:#c0392b;min-height:1.2em;font-size:.9rem;margin:.4rem 0}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid var(--gold);color:var(--text);border-radius:30px;padding:.55rem 1.2rem;cursor:pointer;font:700 .9rem Lato,sans-serif}
+.tab.on{background:var(--gold);color:#2b1015}
+.sec{margin-bottom:1.2rem}.sec h3{margin:0 0 .8rem;color:var(--maroon);font-size:1.1rem}
+.fg{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.fg label,.item label{display:block;font-size:.78rem;color:var(--muted);letter-spacing:.05em}
+.fg input,.item input,.item textarea{width:100%;margin-top:.25rem}
+textarea{padding:.75rem .9rem;border:1px solid var(--gold);border-radius:10px;background:var(--bg);color:var(--text);font:1rem Lato,sans-serif}
+.item{border:1px dashed var(--gold);border-radius:12px;padding:.9rem;margin-bottom:.8rem;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));position:relative}
+.rm{position:absolute;top:.4rem;right:.5rem;background:none;border:0;color:#c0392b;font-size:1.1rem;cursor:pointer}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6rem;margin-top:.8rem}
+.thumb{position:relative}.thumb img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.thumb button{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:26px;height:26px;cursor:pointer}
+#heroPrev{max-width:260px;border-radius:10px;margin-top:.6rem;display:block}
+.savebar{position:sticky;bottom:0;background:var(--bg);padding:.8rem 0;display:flex;gap:1rem;align-items:center;border-top:1px solid var(--blush)}
+.ok{color:#1e6b34;font-weight:700}
+.del{background:none;border:0;color:#c0392b;cursor:pointer;font-size:1rem}
 </style>
 </head>
 <body>
-<div id="gate"><div class="card" style="max-width:400px;width:100%;text-align:center">
-  <div class="mono">A&S</div>
-  <p class="serif" style="letter-spacing:.2em;text-transform:uppercase;margin:0">You are cordially invited</p>
-  <h2 style="font-size:2.4rem">Aarav & Sita</h2>
-  <p style="color:var(--muted)">Please enter your name to open your invitation.</p>
-  <div style="text-align:left">
-    <label for="nm">Full name *</label><input id="nm" autocomplete="name">
-    <label for="phn">Phone (optional)</label><input id="phn" type="tel" autocomplete="tel">
-    <div class="err" id="gerr"></div>
+
+<!-- ===== LOGIN ===== -->
+<div id="login" class="card">
+  <h1>Admin</h1>
+  <p style="color:var(--muted)">Sign in to manage your wedding website</p>
+  <input id="em" type="email" placeholder="Email" autocomplete="email">
+  <div class="pwbox">
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+    <button type="button" id="eye" aria-label="Show password" title="Show / hide password">👁️</button>
   </div>
-  <button class="btn" id="openBtn">Open Invitation</button>
-</div></div>
+  <div class="err" id="lerr"></div>
+  <button class="btn" id="lb" style="width:100%">Sign in</button>
+</div>
 
-<main id="site">
-<header class="hero"><div>
-  <p class="serif">Together with their families</p>
-  <h1>Aarav & Sita</h1>
-  <p class="serif">14 · February · 2027</p>
-  <p id="greet"></p>
-  <a class="btn" href="#rsvp" style="text-decoration:none;display:inline-block;margin-top:1rem;background:var(--gold);color:#2b1015">RSVP</a>
-</div></header>
+<!-- ===== DASHBOARD ===== -->
+<div id="dash" class="wrap" hidden>
+  <div class="top">
+    <h1>Wedding Admin</h1>
+    <div class="actions"><a class="btn ghost" href="index.html" target="_blank" style="text-decoration:none">View site ↗</a><button class="btn" id="out">Sign out</button></div>
+  </div>
+  <div class="tabs"><button class="tab on" data-t="pGuests">👥 Guests</button><button class="tab" data-t="pContent">✏️ Website Content</button></div>
 
-<section class="reveal"><h2>Counting the Days</h2><div class="div"></div>
-<div class="cd" id="cd"></div></section>
+  <!-- GUESTS TAB -->
+  <div id="pGuests">
+    <div class="actions" style="margin-bottom:1rem"><button class="btn ghost" id="refresh">Refresh</button><button class="btn ghost" id="csv">Export CSV</button></div>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input id="q" placeholder="Search name, phone or message…">
+      <select id="f"><option value="">All</option><option value="attending">Attending</option><option value="not_attending">Declined</option><option value="maybe">Maybe</option><option value="none">No RSVP yet</option></select>
+    </div>
+    <div class="card tbl">
+      <table><thead><tr><th>NAME</th><th>PHONE</th><th>RSVP</th><th>GUESTS</th><th>MESSAGE</th><th>OPENED</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+      <p id="empty" style="text-align:center;color:var(--muted)" hidden>No guests yet.</p>
+    </div>
+    <div class="err" id="derr"></div>
+  </div>
 
-<section class="reveal"><h2>Our Story</h2><div class="div"></div>
-<div class="tl serif" style="font-size:1.15rem">
-  <div><b>How We Met</b><small>2019 · Kathmandu</small>A shared umbrella in the monsoon rain at Thamel.</div>
-  <div><b>First Date</b><small>2020</small>Momos, milk tea and a sunset over Swayambhu.</div>
-  <div><b>The Proposal</b><small>2025 · Pokhara</small>A boat on Phewa Lake, a ring, and a tearful yes.</div>
-  <div><b>Forever</b><small>2027</small>And now, we begin our next chapter with you.</div>
-</div></section>
-
-<section class="reveal"><h2>Wedding Events</h2><div class="div"></div>
-<div class="grid">
-  <div class="card ev"><div class="ic">🌿</div><h3>Mehendi & Haldi</h3><p>12 Feb 2027 · 3:00 PM<br>Bride’s Residence, Lalitpur<br><small>Dress: yellow & green</small></p><a href="https://maps.google.com/?q=Lalitpur" target="_blank" rel="noopener">Get Directions →</a></div>
-  <div class="card ev"><div class="ic">🪔</div><h3>Wedding Ceremony</h3><p>14 Feb 2027 · 10:00 AM<br>Hotel Yak & Yeti, Kathmandu<br><small>Dress: traditional</small></p><a href="https://maps.google.com/?q=Hotel+Yak+and+Yeti+Kathmandu" target="_blank" rel="noopener">Get Directions →</a></div>
-  <div class="card ev"><div class="ic">🥂</div><h3>Reception</h3><p>15 Feb 2027 · 6:30 PM<br>Soaltee Hotel, Kathmandu<br><small>Dress: formal</small></p><a href="https://maps.google.com/?q=Soaltee+Hotel+Kathmandu" target="_blank" rel="noopener">Get Directions →</a></div>
-</div></section>
-
-<section class="reveal"><h2>Gallery</h2><div class="div"></div>
-<div class="gal"><div class="ph">Your photo 1</div><div class="ph">Your photo 2</div><div class="ph">Your photo 3</div><div class="ph">Your photo 4</div><div class="ph">Your photo 5</div><div class="ph">Your photo 6</div></div></section>
-
-<section class="reveal" id="rsvp"><h2>RSVP</h2><div class="div"></div>
-<div class="card" style="max-width:480px;margin:auto">
-  <label for="att">Will you attend?</label>
-  <select id="att"><option value="attending">Joyfully accept</option><option value="not_attending">Regretfully decline</option><option value="maybe">Maybe</option></select>
-  <label for="cnt">Number of guests</label><select id="cnt"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
-  <label for="msg">Blessings for the couple</label><textarea id="msg" rows="3"></textarea>
-  <div class="err" id="rerr"></div>
-  <button class="btn" id="rsvpBtn" style="width:100%">Send RSVP</button>
-</div></section>
-</main>
-
-<footer><div class="script" style="font-size:2.6rem">Aarav & Sita</div><p class="serif">#AaravWedsSita · Made with love</p></footer>
+  <!-- CONTENT TAB -->
+  <div id="pContent" hidden>
+    <div class="card sec"><h3>Couple & Date</h3>
+      <div class="fg">
+        <label>Groom name<input data-f="groom"></label>
+        <label>Bride name<input data-f="bride"></label>
+        <label>Intro line<input data-f="intro"></label>
+        <label>Wedding date & time (for countdown)<input type="datetime-local" data-f="date"></label>
+        <label>Date as shown on site<input data-f="dateText" placeholder="14 · February · 2027"></label>
+        <label>Hashtag<input data-f="hashtag"></label>
+      </div>
+    </div>
+    <div class="card sec"><h3>Cover Photo</h3>
+      <input type="file" accept="image/*" id="heroFile">
+      <img id="heroPrev" alt="Cover photo" hidden>
+      <button class="del" id="heroRm" hidden>Remove cover photo</button>
+    </div>
+    <div class="card sec"><h3>Our Story</h3><div id="storyList"></div><button class="btn ghost" id="addStory">+ Add story item</button></div>
+    <div class="card sec"><h3>Events</h3><div id="eventList"></div><button class="btn ghost" id="addEvent">+ Add event</button></div>
+    <div class="card sec"><h3>Gallery Photos</h3>
+      <input type="file" accept="image/*" multiple id="galFile">
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="savebar"><button class="btn" id="saveBtn">Save changes</button><span id="saveMsg"></span></div>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-const WED=new Date("2027-02-14T10:00:00+05:45");
-// ==== Supabase config: replace with your project values ====
-const SUPABASE_URL="https://nkogffclshwklgkkwphk.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_lJC8u4Kcuzw1gKLsbd3wVQ_-7mpyQIv";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-function local(){try{return JSON.parse(localStorage.getItem("guest")||"null")}catch(e){return null}}
-function enter(name){$("greet").textContent="Dear "+name+", we would be honoured by your presence.";$("gate").classList.add("open");setTimeout(()=>$("gate").remove(),900);petals(40)}
-const g=local();if(g&&g.name)enter(g.name);
-$("openBtn").onclick=async()=>{
-  const full_name=$("nm").value.trim(),phone=$("phn").value.trim()||null;
-  if(full_name.length<2){$("gerr").textContent="Please enter your full name.";return}
-  $("openBtn").disabled=true;$("gerr").textContent="";
-  const id=crypto.randomUUID();
-  const {error}=await sb.from("guests").insert({id,full_name,phone,user_agent:navigator.userAgent});
-  if(error){$("openBtn").disabled=false;$("gerr").textContent="Couldn’t save your name — please try again.";console.error(error);return}
-  try{localStorage.setItem("guest",JSON.stringify({id,name:full_name}))}catch(e){}
-  enter(full_name);
+// ===== Paste the SAME values you used in index.html =====
+const SUPABASE_URL = "https://nkogffclshwklgkkwphk.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_lJC8u4Kcuzw1gKLsbd3wVQ_-7mpyQIv";
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+const LABEL = {attending:"Attending", not_attending:"Declined", maybe:"Maybe", none:"No RSVP"};
+let guests = [];
+const DEF = {groom:"Aarav",bride:"Sita",intro:"Together with their families",date:"2027-02-14T10:00",dateText:"14 · February · 2027",hashtag:"#AaravWedsSita",heroPhoto:"",story:[],events:[],gallery:[]};
+let C = {...DEF};
+
+// ---------- Login ----------
+$("eye").onclick = () => { const p=$("pw"); p.type = p.type==="password"?"text":"password"; $("eye").textContent = p.type==="password"?"👁️":"🙈"; p.focus(); };
+async function show(){
+  const {data:{session}} = await sb.auth.getSession();
+  $("login").hidden = !!session; $("dash").hidden = !session;
+  if(session){ load(); loadContent(); }
+}
+$("lb").onclick = async () => {
+  const email=$("em").value.trim(), password=$("pw").value; $("lerr").textContent="";
+  if(!email||!password){ $("lerr").textContent="Please enter your email and password."; return; }
+  $("lb").disabled=true; $("lb").textContent="Signing in…";
+  try{ const {error}=await sb.auth.signInWithPassword({email,password}); if(error) $("lerr").textContent=error.message; else show(); }
+  catch(e){ $("lerr").textContent="Connection failed — check SUPABASE_URL and key."; }
+  $("lb").disabled=false; $("lb").textContent="Sign in";
 };
-$("rsvpBtn").onclick=async()=>{
-  const b=$("rsvpBtn"),me=local();b.disabled=true;$("rerr").textContent="";
-  if(!me||!me.id){$("rerr").textContent="Please reload and enter your name first.";b.disabled=false;return}
-  const {error}=await sb.from("guests").update({rsvp_status:$("att").value,guest_count:+$("cnt").value,message:$("msg").value.trim()}).eq("id",me.id);
-  if(error){b.disabled=false;$("rerr").textContent="Couldn’t send right now — please try again.";console.error(error)}
-  else{b.textContent="Thank you! 💛";petals(80)}
+$("pw").onkeydown = e => { if(e.key==="Enter") $("lb").click(); };
+$("out").onclick = async () => { await sb.auth.signOut(); show(); };
+
+// ---------- Tabs ----------
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x===t));
+  $("pGuests").hidden = t.dataset.t!=="pGuests"; $("pContent").hidden = t.dataset.t!=="pContent";
+});
+
+// ---------- Guests ----------
+$("refresh").onclick = load; $("q").oninput = render; $("f").onchange = render;
+async function load(){
+  $("derr").textContent="";
+  const {data,error} = await sb.from("guests").select("*").order("created_at",{ascending:false});
+  if(error){ $("derr").textContent="Couldn’t load guests: "+error.message; return; }
+  guests = data||[]; render();
+}
+function render(){
+  const att = guests.filter(g=>g.rsvp_status==="attending");
+  const st = [["TOTAL VISITORS",guests.length],["ATTENDING",att.length],["DECLINED",guests.filter(g=>g.rsvp_status==="not_attending").length],["MAYBE",guests.filter(g=>g.rsvp_status==="maybe").length],["EXPECTED HEADCOUNT",att.reduce((s,g)=>s+(g.guest_count||1),0)]];
+  $("stats").replaceChildren(...st.map(([l,v])=>{const d=document.createElement("div");d.className="card";const b=document.createElement("b");b.textContent=v;const s=document.createElement("span");s.textContent=l;d.append(b,s);return d;}));
+  const q=$("q").value.toLowerCase(), f=$("f").value;
+  const list = guests.filter(g=>(!f||(g.rsvp_status||"none")===f)&&[g.full_name,g.phone,g.message].join(" ").toLowerCase().includes(q));
+  $("rows").replaceChildren(...list.map(g=>{
+    const tr=document.createElement("tr"), k=g.rsvp_status||"none";
+    [g.full_name,g.phone||"—",null,g.rsvp_status?g.guest_count:"—",g.message||"",new Date(g.created_at).toLocaleString()].forEach((c,i)=>{
+      const td=document.createElement("td");
+      if(i===2){const t=document.createElement("span");t.className="tag "+k;t.textContent=LABEL[k];td.append(t);} else td.textContent=c;
+      tr.append(td);
+    });
+    const td=document.createElement("td"), b=document.createElement("button"); b.className="del"; b.textContent="🗑"; b.title="Delete guest";
+    b.onclick=async()=>{ if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Sure?";return;}
+      const {error}=await sb.from("guests").delete().eq("id",g.id); if(error) $("derr").textContent=error.message; else load(); };
+    td.append(b); tr.append(td); return tr;
+  }));
+  $("empty").hidden = list.length>0;
+}
+$("csv").onclick = () => {
+  const cols=["full_name","phone","rsvp_status","guest_count","message","created_at"];
+  const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const csv=[cols.join(","),...guests.map(g=>cols.map(c=>esc(g[c])).join(","))].join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"})); a.download="guests.csv"; a.click();
 };
-function tick(){let s=Math.max(0,(WED-new Date())/1000|0);const p=[[s/86400|0,"DAYS"],[s%86400/3600|0,"HOURS"],[s%3600/60|0,"MINUTES"],[s%60,"SECONDS"]];
-$("cd").innerHTML=p.map(([v,l])=>`<div class="card"><b>${v}</b><span>${l}</span></div>`).join("")}
-tick();setInterval(tick,1000);
-function petals(n){for(let i=0;i<n;i++)setTimeout(()=>{const p=document.createElement("div");p.className="petal";p.style.left=Math.random()*100+"vw";p.style.animationDuration=4+Math.random()*4+"s";document.body.appendChild(p);setTimeout(()=>p.remove(),9000)},i*120)}
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.15});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+// ---------- Website content ----------
+const STORY_F = [["title","Title"],["when","When / where"],["text","Text","textarea"]];
+const EVENT_F = [["icon","Icon (emoji)"],["name","Event name"],["date","Date"],["time","Time"],["venue","Venue"],["dress","Dress code"],["map","Google Maps link (optional)"]];
+
+async function loadContent(){
+  const {data,error} = await sb.from("site_content").select("data").eq("id",1).maybeSingle();
+  if(error){ $("saveMsg").textContent="Couldn’t load content: "+error.message; }
+  C = {...DEF, ...(data&&data.data||{})};
+  fillForm();
+}
+function fillForm(){
+  document.querySelectorAll("[data-f]").forEach(i => i.value = C[i.dataset.f]||"");
+  drawList("storyList", C.story, STORY_F); drawList("eventList", C.events, EVENT_F);
+  drawHero(); drawThumbs();
+}
+document.querySelectorAll("[data-f]").forEach(i => i.oninput = () => C[i.dataset.f] = i.value);
+
+function drawList(boxId, arr, fields){
+  $(boxId).replaceChildren(...arr.map((obj,idx)=>{
+    const d=document.createElement("div"); d.className="item";
+    fields.forEach(([k,l,t])=>{
+      const lab=document.createElement("label"); lab.textContent=l;
+      const inp=document.createElement(t==="textarea"?"textarea":"input"); if(t==="textarea") inp.rows=2;
+      inp.value=obj[k]||""; inp.oninput=()=>obj[k]=inp.value; lab.append(inp); d.append(lab);
+    });
+    const rm=document.createElement("button"); rm.className="rm"; rm.textContent="✕"; rm.title="Remove";
+    rm.onclick=()=>{ arr.splice(idx,1); drawList(boxId,arr,fields); };
+    d.append(rm); return d;
+  }));
+}
+$("addStory").onclick = () => { C.story.push({title:"",when:"",text:""}); drawList("storyList",C.story,STORY_F); };
+$("addEvent").onclick = () => { C.events.push({icon:"💐",name:"",date:"",time:"",venue:"",dress:"",map:""}); drawList("eventList",C.events,EVENT_F); };
+
+async function upload(file){
+  const path = Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9.]/g,"_");
+  const {error} = await sb.storage.from("photos").upload(path, file, {upsert:false});
+  if(error) throw error;
+  return sb.storage.from("photos").getPublicUrl(path).data.publicUrl;
+}
+function drawHero(){ $("heroPrev").hidden=!C.heroPhoto; $("heroRm").hidden=!C.heroPhoto; if(C.heroPhoto) $("heroPrev").src=C.heroPhoto; }
+$("heroFile").onchange = async e => {
+  const f=e.target.files[0]; if(!f) return; $("saveMsg").textContent="Uploading…";
+  try{ C.heroPhoto=await upload(f); drawHero(); $("saveMsg").textContent="Uploaded — click Save changes."; }
+  catch(err){ $("saveMsg").textContent="Upload failed: "+err.message; }
+  e.target.value="";
+};
+$("heroRm").onclick = () => { C.heroPhoto=""; drawHero(); };
+function drawThumbs(){
+  $("thumbs").replaceChildren(...C.gallery.map((u,i)=>{
+    const d=document.createElement("div"); d.className="thumb";
+    const im=document.createElement("img"); im.src=u; im.alt="Gallery photo "+(i+1);
+    const b=document.createElement("button"); b.textContent="✕"; b.title="Remove"; b.onclick=()=>{ C.gallery.splice(i,1); drawThumbs(); };
+    d.append(im,b); return d;
+  }));
+}
+$("galFile").onchange = async e => {
+  const files=[...e.target.files];
+  for(let i=0;i<files.length;i++){
+    $("saveMsg").textContent=`Uploading ${i+1} of ${files.length}…`;
+    try{ C.gallery.push(await upload(files[i])); drawThumbs(); }
+    catch(err){ $("saveMsg").textContent="Upload failed: "+err.message; e.target.value=""; return; }
+  }
+  $("saveMsg").textContent="Uploaded — click Save changes."; e.target.value="";
+};
+
+$("saveBtn").onclick = async () => {
+  $("saveBtn").disabled=true; $("saveMsg").className=""; $("saveMsg").textContent="Saving…";
+  const {data,error} = await sb.from("site_content").update({data:C, updated_at:new Date().toISOString()}).eq("id",1).select();
+  if(error) $("saveMsg").textContent="Save failed: "+error.message;
+  else if(!data||!data.length) $("saveMsg").textContent="Not saved — your email isn’t in is_admin() in the SQL.";
+  else { $("saveMsg").className="ok"; $("saveMsg").textContent="✓ Saved! Refresh the website to see changes."; }
+  $("saveBtn").disabled=false;
+};
+
+show();
 </script>
 </body>
 </html>
